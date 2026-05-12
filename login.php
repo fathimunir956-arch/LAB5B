@@ -33,24 +33,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html>
 <head>
     <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h2>Login</h2>
+    <div class="container">
+        <h2>Login</h2>
 
-    <form method="POST" action="">
-        <label>Matric:</label><br>
-        <input type="text" name="matric" required><br><br>
+        <form method="POST" action="">
+            <label>Matric:</label>
+            <input type="text" name="matric" required>
 
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
+            <label>Password:</label>
+            <input type="password" name="password" required>
 
-        <input type="submit" value="Login">
-    </form>
+            <input type="submit" value="Login">
+        </form>
 
-    <p style="color:red;"><?php echo $error; ?></p>
+        <p style="color:red;"><?php echo $error; ?></p>
 
-    <p><a href="register.php">Register</a> here if you have not.</p>
+        <p><a href="register.php">Register</a> here if you have not.</p>
+    </div>
 
 </body>
 </html>

@@ -7,10 +7,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $matric = $_POST['matric'];
     $name = $_POST['name'];
     $password = $_POST['password'];
-    $accessLevel = $_POST['accessLevel'];
+    $accesslevel = $_POST['accesslevel'];
 
-    $sql = "INSERT INTO users (matric, name, password, accessLevel)
-            VALUES ('$matric', '$name', '$password', '$accessLevel')";
+    $sql = "INSERT INTO users (matric, name, password, accesslevel)
+            VALUES ('$matric', '$name', '$password', '$accesslevel')";
 
     if (mysqli_query($conn, $sql)) {
         $message = "User registered successfully!";
@@ -24,34 +24,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html>
 <head>
     <title>Registration Page</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h2>Register User</h2>
+    <div class="container">
+        <h2>Register User</h2>
 
-    <form method="POST" action="">
-        <label>Matric:</label><br>
-        <input type="text" name="matric" required><br><br>
+        <form method="POST" action="">
+            <label>Matric:</label>
+            <input type="text" name="matric" required>
 
-        <label>Name:</label><br>
-        <input type="text" name="name" required><br><br>
+            <label>Name:</label>
+            <input type="text" name="name" required>
 
-        <label>Password:</label><br>
-        <input type="password" name="password" required><br><br>
+            <label>Password:</label>
+            <input type="password" name="password" required>
 
-        <label>Access Level:</label><br>
-        <select name="accessLevel" required>
-            <option value="">Please select</option>
-            <option value="admin">admin</option>
-            <option value="user">user</option>
-        </select><br><br>
+            <label>Access Level:</label>
+            <select name="accesslevel" required>
+                <option value="">Please select</option>
+                <option value="admin">admin</option>
+                <option value="user">user</option>
+            </select>
 
-        <input type="submit" value="Register">
-    </form>
+            <input type="submit" value="Register">
+        </form>
 
-    <p><?php echo $message; ?></p>
+        <p><?php echo $message; ?></p>
 
-    <p><a href="login.php">Back to Login</a></p>
+        <p><a href="login.php">Back to Login</a></p>
+    </div>
 
 </body>
 </html>
